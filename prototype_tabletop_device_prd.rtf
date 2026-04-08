@@ -1,0 +1,590 @@
+{\rtf1\ansi\deff0{\fonttbl{\f0 \fswiss Helvetica;}{\f1 \fmodern Courier;}}
+{\colortbl;\red255\green0\blue0;\red0\green0\blue255;}
+\widowctrl\hyphauto
+
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel0 \b \fs36 Prototype Tabletop Device PRD\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 Integrated Smart Keybox Tabletop Prototype\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 {\b Document purpose}\line This document defines the first prototype device only. It is intended for a manufacturer, prototype maker, and embedded/hardware engineering partner to quote and build the first integrated tabletop unit.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 {\b Revision}\line Draft v0.1\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 {\b Scope boundary}\line This document is only for the {\b prototype tabletop device}. It does {\b not} define the cloud backend, external partner API, webhook platform, fleet management service, or production multi-device architecture.\par}
+{\pard \qc \f0 \sa180 \li0 \fi0 \emdash\emdash\emdash\emdash\emdash\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel0 \b \fs36 1. Build At A Glance\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 1.1 What to build\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Build one {\b tabletop cabinet prototype} with:\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab one outer enclosure\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab one tablet/display area at the top front\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\b 9 small front-facing mini-box drawers} below\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab one rear backplate that the drawers mate into\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab one front shroud/cabinet face that frames the drawer fronts\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab per-drawer sensing and lock hardware\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\b PoE++} as the preferred power starting point\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 This prototype is meant to prove the physical product architecture first, not the cloud platform.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 1.2 In scope\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab integrated tabletop enclosure\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab 3 x 3 small-drawer layout\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab 9 total mini boxes\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab screen-based local UI\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab QR-based local identification\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab local controller and state logic\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab communication between the Pi-class controller and all 9 mini boxes\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab door, latch, occupancy, and jam sensing\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab Ethernet and Wi-Fi on device\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab PoE++ power input\sa180\par}
+{\pard \qc \f0 \sa180 \li0 \fi0 \emdash\emdash\emdash\emdash\emdash\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel0 \b \fs36 2. Visual Summary\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 2.1 Full device 3D views\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Start here. These views are the fastest way to understand the intended form.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Front 3D view\par}
+{\pard \ql \f0 \sa0 \li0 \fi0 {\cf1 [image: ./cad/cadquery/full_tabletop_assembly.svg]\cf0}\par}
+{\pard \ql \f0 \sa0 \li0 \fi0 Full tabletop assembly front 3D CAD view\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Look for:\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab top tablet/display area\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab front cabinet face / shroud\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab 3 x 3 drawer arrangement\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab shallower tabletop depth\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Alternate front / angle view\par}
+{\pard \ql \f0 \sa0 \li0 \fi0 {\cf1 [image: ./cad/cadquery/full_tabletop_assembly_front_iso.svg]\cf0}\par}
+{\pard \ql \f0 \sa0 \li0 \fi0 Full tabletop assembly front iso CAD view\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Look for:\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab drawer alignment across rows and columns\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab relationship between the front shroud and the drawer fronts\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab overall cabinet stance\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Side 3D view\par}
+{\pard \ql \f0 \sa0 \li0 \fi0 {\cf1 [image: ./cad/cadquery/full_tabletop_assembly_side_iso.svg]\cf0}\par}
+{\pard \ql \f0 \sa0 \li0 \fi0 Full tabletop assembly side 3D CAD view\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Look for:\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab tabletop depth\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab drawer insertion direction\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab rear backplate landing area\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab tablet/display placement at the upper front of the cabinet\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 2.2 Mini-box drawer views\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Mini-box front 3D view\par}
+{\pard \ql \f0 \sa0 \li0 \fi0 {\cf1 [image: ./cad/cadquery/mini_box_cartridge.svg]\cf0}\par}
+{\pard \ql \f0 \sa0 \li0 \fi0 Mini-box cartridge front 3D CAD view\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Mini-box alternate / side 3D views\par}
+{\pard \ql \f0 \sa0 \li0 \fi0 {\cf1 [image: ./cad/cadquery/mini_box_cartridge_front_iso.svg]\cf0}\par}
+{\pard \ql \f0 \sa0 \li0 \fi0 Mini-box cartridge front iso CAD view\par}
+{\pard \ql \f0 \sa0 \li0 \fi0 {\cf1 [image: ./cad/cadquery/mini_box_cartridge_side_iso.svg]\cf0}\par}
+{\pard \ql \f0 \sa0 \li0 \fi0 Mini-box cartridge side iso CAD view\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Look for:\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab self-contained mini-box shell\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab front door/cover\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab drawer-like proportions\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab rear interface area to the backplate\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 2.3 Orthographic CAD views\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Use these after the 3D views if you want the flatter mechanical read.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Full tabletop assembly\par}
+{\pard \ql \f0 \sa0 \li0 \fi0 {\cf1 [image: ./cad/cadquery/full_tabletop_assembly_front_drawing.svg]\cf0}\par}
+{\pard \ql \f0 \sa0 \li0 \fi0 Full tabletop assembly front CAD drawing\par}
+{\pard \ql \f0 \sa0 \li0 \fi0 {\cf1 [image: ./cad/cadquery/full_tabletop_assembly_top_drawing.svg]\cf0}\par}
+{\pard \ql \f0 \sa0 \li0 \fi0 Full tabletop assembly top CAD drawing\par}
+{\pard \ql \f0 \sa0 \li0 \fi0 {\cf1 [image: ./cad/cadquery/full_tabletop_assembly_side_drawing.svg]\cf0}\par}
+{\pard \ql \f0 \sa0 \li0 \fi0 Full tabletop assembly side CAD drawing\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Mini-box drawer\par}
+{\pard \ql \f0 \sa0 \li0 \fi0 {\cf1 [image: ./cad/cadquery/mini_box_cartridge_front_drawing.svg]\cf0}\par}
+{\pard \ql \f0 \sa0 \li0 \fi0 Mini-box cartridge front CAD drawing\par}
+{\pard \ql \f0 \sa0 \li0 \fi0 {\cf1 [image: ./cad/cadquery/mini_box_cartridge_top_drawing.svg]\cf0}\par}
+{\pard \ql \f0 \sa0 \li0 \fi0 Mini-box cartridge top CAD drawing\par}
+{\pard \ql \f0 \sa0 \li0 \fi0 {\cf1 [image: ./cad/cadquery/mini_box_cartridge_side_drawing.svg]\cf0}\par}
+{\pard \ql \f0 \sa0 \li0 \fi0 Mini-box cartridge side CAD drawing\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Tablet/display piece\par}
+{\pard \ql \f0 \sa0 \li0 \fi0 {\cf1 [image: ./cad/cadquery/tablet_piece_front_drawing.svg]\cf0}\par}
+{\pard \ql \f0 \sa0 \li0 \fi0 Tablet piece front CAD drawing\par}
+{\pard \ql \f0 \sa0 \li0 \fi0 {\cf1 [image: ./cad/cadquery/tablet_piece_top_drawing.svg]\cf0}\par}
+{\pard \ql \f0 \sa0 \li0 \fi0 Tablet piece top CAD drawing\par}
+{\pard \ql \f0 \sa0 \li0 \fi0 {\cf1 [image: ./cad/cadquery/tablet_piece_side_drawing.svg]\cf0}\par}
+{\pard \ql \f0 \sa0 \li0 \fi0 Tablet piece side CAD drawing\par}
+{\pard \qc \f0 \sa180 \li0 \fi0 \emdash\emdash\emdash\emdash\emdash\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel0 \b \fs36 3. Quick Spec\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 3.1 Product concept\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 The prototype is one integrated tabletop smart cabinet with:\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab one tablet/display area in the upper front section\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab nine front-facing drawer-style mini boxes below\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab one host enclosure that provides the outer cabinet\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab one front shroud that frames the drawer fronts\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab one rear backplate / interface plate that the drawers seat into\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 3.2 Overall target dimensions\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab overall width: {\b 430-480 mm}\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab overall height: {\b 520-620 mm}\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab overall depth: {\b 180-220 mm} target for the current shallower concept\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab tabletop footprint target: {\b <= 0.14 m2}\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab target total unit weight: {\b <= 18 kg} before packaging\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 3.3 Layout definition\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab 3 columns x 3 rows\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab 9 total mini boxes\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab all compartments are {\b small size only}\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab one screen/tablet zone above the drawer grid\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 3.4 Mechanical intent\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab each mini box should feel like a drawer inserted into a cabinet\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab the front casing should visually finish the cabinet face\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab the mini boxes should register cleanly when seated\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab the rear backplate should act as the landing surface for power/signal mating\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 3.5 Controller and screen stack\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 For the prototype, assume a practical touchscreen stack like:\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\b Hardware:} SBC such as Raspberry Pi, x86 mini PC, or ARM board plus touchscreen\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\b OS:} Linux such as Ubuntu Core, Debian, Yocto, or Buildroot\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\b Runtime:} Wayland or X11 with kiosk-style app launch if needed\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 The exact web-app/UI implementation is {\b not} the important prototype requirement here.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 The important prototype requirement is:\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab the controller must be able to communicate reliably with all 9 mini boxes\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab the controller must be able to command lock/unlock and read sensor state per mini box\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab the controller must be able to maintain per-compartment state locally\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 UI technology choice may be deferred. A web app running locally on the SBC is acceptable, but the web-app implementation itself is out of scope for this document.\par}
+{\pard \qc \f0 \sa180 \li0 \fi0 \emdash\emdash\emdash\emdash\emdash\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel0 \b \fs36 4. Base Grid And Compartment Specification\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 4.1 Base grid\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 The prototype shall use the same base grid intended for the larger product family.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab base cell opening width: {\b 120 mm}\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab base cell opening height: {\b 120 mm}\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab nominal compartment depth: {\b 180 mm}\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 4.2 Small compartment dimensions\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 External opening\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\b 120 W x 120 H mm}\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Internal clear target\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\b 100 W x 100 H x 150 D mm}\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Intended item set\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab single key ring\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab 3-key bundle\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab access card pack\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab key fob\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab slim envelope\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 4.3 Grid diagram\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \f1 +-----+-----+-----+\line
+| S01 | S02 | S03 |\line
++-----+-----+-----+\line
+| S04 | S05 | S06 |\line
++-----+-----+-----+\line
+| S07 | S08 | S09 |\line
++-----+-----+-----+\line
+\line
+Each cell = 120 W x 120 H mm opening\line
+Depth = 180 mm nominal\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 4.4 Structural assumptions\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab cabinet material: powder-coated steel preferred\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab wall thickness: {\b 1.0-1.2 mm steel}\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab divider thickness: {\b 1.0 mm steel}\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab front frame flatness across one opening: {\b <= 0.8 mm}\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab dimensional tolerance at front grid: {\b +/- 0.5 mm target}\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab door/frame clearance per side: {\b 1.5-2.0 mm}\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 4.5 Mini-box cartridge architecture requirement\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 The prototype should use a {\b host enclosure + mini-box cartridge} architecture.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 That means:\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab the larger tabletop unit is the host chassis\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab each small compartment is its own preassembled mini box\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab each mini box slides into one slot in the host enclosure\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab each mini box includes its own door and lock mechanism\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab each mini box should behave mechanically like a small drawer module\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 The host enclosure should provide:\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab 9 front slot openings in a 3 x 3 layout\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab a rear backplate or rear interface plate across the cartridge bay region\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab cartridge guidance and support features\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab a front casing / front shroud that frames the cartridge fronts and visually finishes the cabinet face\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab power and signal distribution to the cartridge positions\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab service access for installation and replacement\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 The mini-box cartridge should provide:\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab its own shell\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab its own door\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab its own hinge geometry\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab its own lock / latch mechanism\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab its own sensor mounting locations\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab a rear mating face that seats consistently against the host backplate or interface plate\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Required cartridge insertion concept\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab cartridge inserts from the front of the host chassis\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab technician plugs the mini box into the chassis connection point using {\b USB-C} or an equivalent compact serviceable connector\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab after connection, the mini box slides rearward like a drawer until it seats against the rear stop or backplate interface\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab cartridge is retained by a front-accessible latch or similar simple service retention feature\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab the front of the cartridge must register cleanly inside the host front casing when fully seated\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Preferred cabinet-front behavior\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab the outer front casing should act like the finished cabinet face around the drawer fronts\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab when cartridges are fully seated, the front casing should reduce visible perimeter gaps\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab the cartridge fronts should appear aligned and intentionally framed, not loosely inserted\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab the front casing may overlap the cartridge perimeter slightly to improve the visual seal and finished appearance\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Required cartridge connection concept\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab host chassis must provide low-voltage power and signal distribution to each slot\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab each mini box must connect to the chassis interface board through {\b USB-C} or a similarly compact serviceable connector\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab the connection method must support a simple {\f1 plug in -> slide into place -> latch} workflow\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab connector choice must prioritize serviceability, repeatable mating, and simple replacement over elegance\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 For this prototype, the intended service workflow is explicitly:\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 1.\tx360\tab align mini box at the front opening\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 2.\tx360\tab plug in the USB-C connection\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 3.\tx360\tab slide the mini box rearward into place\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 4.\tx360\tab latch the mini box in the seated position\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 This approach is preferred because it makes each compartment a replaceable tested subassembly rather than a door-only service module.\par}
+{\pard \qc \f0 \sa180 \li0 \fi0 \emdash\emdash\emdash\emdash\emdash\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel0 \b \fs36 5. Power And Networking\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 5.1 Starting power architecture\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 The prototype shall start with {\b PoE++ (IEEE 802.3bt)} as the primary power architecture.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 This is a hard prototype requirement, not a nice-to-have.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 5.2 Power requirements\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab one external network/power connection should be sufficient for normal installation if PoE++ budget allows\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab device shall support power from {\b PoE++} as the primary design target\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab device may include an engineering fallback DC input during prototype bring-up, but PoE++ remains the intended operating mode\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab PoE++ power should be converted inside the host chassis and distributed to the mini-box cartridges as lower-voltage local power\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab the rear backplate / interface plate is the preferred place to organize per-slot power and signal handoff to the cartridges\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 5.3 V1 power budget targets\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab idle electronics target: {\b <= 15 W}\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab screen + controller + network target: {\b <= 25 W}\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab lock actuation peak: manufacturer to specify\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab prototype may limit unlocks to {\b one compartment at a time}\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab manufacturer must state whether the full design fits inside the intended PoE++ class and power budget\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 5.4 Power architecture diagram\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \f1 [PoE++ Switch / Injector]\line
+          |\line
+    Ethernet + power\line
+          |\line
+          v\line
++----------------------------+\line
+| Integrated tabletop unit   |\line
+| - PoE++ PD input           |\line
+| - power conversion         |\line
+| - controller               |\line
+| - screen                   |\line
+| - rear cartridge backplate |\line
+| - 9 slot power / signal    |\line
++----------------------------+\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 5.5 Device networking\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab Ethernet: required\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab Wi-Fi: required\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab local software should prefer Ethernet when connected\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab Wi-Fi is mainly for installation flexibility and backup connectivity during prototype development\sa180\par}
+{\pard \qc \f0 \sa180 \li0 \fi0 \emdash\emdash\emdash\emdash\emdash\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel0 \b \fs36 6. Local Device Architecture\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 6.1 Local hardware diagram\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \f1 +------------------------------------------------------------------+\line
+| Integrated tabletop smart box                                    |\line
+|                                                                  |\line
+|  [7-10 in touch display]                                         |\line
+|  [QR camera / scanner]                                           |\line
+|          |                                                       |\line
+|  +-------v---------------------------+                           |\line
+|  | Raspberry Pi-class host controller|                           |\line
+|  | - local UI / kiosk runtime        |                           |\line
+|  | - cabinet-level state machine     |                           |\line
+|  | - local event log                 |                           |\line
+|  +-------+---------------+-----------+                           |\line
+|          |               |                                       |\line
+|      +---v---+       +---v----+                                  |\line
+|      | Wi-Fi |       | Ethernet|                                 |\line
+|      +-------+       +--------+                                  |\line
+|                                                                  |\line
+|  +------------------------------------------------------------+  |\line
+|  | Chassis interface board                                  |  |\line
+|  | - power distribution                                     |  |\line
+|  | - USB-C slot connectors                                  |  |\line
+|  | - communication bridge to host controller                |  |\line
+|  +-------+---------+---------+---------+---------+---------+-+  |\line
+|          |         |         |         |         |         |    |\line
+|   [MB1 MCU]  [MB2 MCU]  [MB3 MCU]  [MB4 MCU]  [MB5 MCU]  ...    |\line
+|   Arduino    Arduino    Arduino    Arduino    Arduino           |\line
+|   Nano/eqv   Nano/eqv   Nano/eqv   Nano/eqv   Nano/eqv          |\line
+|                                                                  |\line
++------------------------------------------------------------------+\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Recommended prototype electronics split:\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\b Host controller:} Raspberry Pi-class SBC in the main chassis\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\b Per-slot board:} chassis interface board inside the cabinet\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\b Per-mini-box controller:} Arduino Nano-class microcontroller or similar inside each mini box\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Prototype communication priority\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 For this prototype, the most important local electronics requirement is not the UI stack itself. It is the communication path between the main controller and the 9 mini boxes.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 The Raspberry Pi-class host controller must be able to:\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab identify each mini box uniquely\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab command each mini box independently\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab read door, latch, occupancy, and fault state from each mini box\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab tolerate one mini box fault without losing the whole cabinet\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Each mini box MCU must be able to:\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab read its own local sensors\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab understand its own local door / latch / occupancy / fault state\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab control its own lock output as required\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab report status through the chassis interface board back to the host controller\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 The required prototype communication chain is:\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 {\f1 mini box MCU -> USB-C connection -> chassis interface board -> Raspberry Pi-class host controller}\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 6.1.1 Prototype mechanical architecture\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 The prototype should be thought of as five mechanical layers:\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 1.\tx360\tab outer enclosure shell\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 2.\tx360\tab front casing / front shroud around the drawer faces\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 3.\tx360\tab host slot and guidance structure\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 4.\tx360\tab 9 insertable mini-box cartridges\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 5.\tx360\tab rear backplate / internal service region for power, control, and wiring\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 This architecture is preferred because it separates:\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab host structure\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab finished cabinet face\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab replaceable compartment modules\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab service electronics and wiring\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Electronics architecture intent\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab Raspberry Pi handles cabinet-level logic and touchscreen flow\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab chassis interface board handles cabinet-side slot connections\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab each mini box is a smart module, not just passive wiring and sensors\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Mechanical intent\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab front view should read like a small drawer cabinet\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab each mini-box should read like a drawer module sliding into the cabinet\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab the rear backplate should act as the physical and electrical landing surface\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab the front casing should visually finish and help seal the front perimeter around the mini boxes\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 6.2 Local software behavior\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 The prototype device firmware/software shall:\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab control locks\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab read all sensors\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab debounce sensor inputs\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab maintain per-compartment state\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab drive the on-screen flow if a local UI is present\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab store local logs\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab expose local device diagnostics\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 The choice of React, plain HTML, or another UI implementation is secondary for the prototype. The controller-to-mini-box communication and local state handling are the primary requirements.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 6.3 Cloud-independent prototype requirement\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 The prototype must be usable for local functional testing without depending on the cloud backend.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Minimum local test flows:\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab identify a target compartment on screen\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab unlock a compartment\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab detect door open/close\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab detect latch state\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab detect occupancy state change\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab show success or fault on screen\sa180\par}
+{\pard \qc \f0 \sa180 \li0 \fi0 \emdash\emdash\emdash\emdash\emdash\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel0 \b \fs36 7. Door Requirements\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 7.1 Door type\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab bottom-hinged\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab opens downward\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab one door per compartment\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab no sliding doors in this prototype\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 7.2 Door geometry\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab minimum guaranteed opening angle: {\b 90 degrees}\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab preferred opening angle: {\b 90-110 degrees}\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab no door should require manual lifting or alignment to close properly\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 7.3 Door fit and closure\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab door/frame gap target: {\b 1.5-2.0 mm per side}\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab maximum visible misalignment at closed position: {\b <= 1.0 mm}\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab latch engagement depth target: {\b >= 6 mm}\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab closing force target at latch engagement: {\b <= 35 N}\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 7.4 Door construction\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab preferred material: {\b powder-coated steel}\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab preferred thickness: {\b 1.0-1.2 mm}\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab deburred or folded user-facing edges\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab door return flange preferred for stiffness\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 7.5 Hinge and durability\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab hinge target life: {\b >= 50,000 cycles}\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab hinge pin should not be removable from outside when closed\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab closed door should not be lift-removable from the outside\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 7.5.1 Replaceable mini-box requirement\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 The prototype should prefer a {\b replaceable mini-box cartridge} architecture.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Target approach:\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab one mini-box cartridge per {\f1 120 x 120 mm} front opening\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab cartridge includes the compartment shell, door, hinge geometry, and lock mechanism\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab cartridge should be installable and removable without rebuilding the whole host chassis\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab replacement should require only normal service access and simple hand tools\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Preferred ownership split:\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab host chassis owns screen area, controller, power distribution, front casing / shroud, slot structure, rear backplate / interface plate, and system wiring\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab mini-box cartridge owns the compartment shell, door, lock/latch hardware, local sensor mounting features, and local microcontroller\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Preferred service behavior\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab technician releases cartridge from the front or other normal service access point\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab technician withdraws the full mini-box cartridge as one unit\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab cartridge should unplug from the rear backplate / interface plate as part of the normal withdrawal motion\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab the front casing should remain part of the host cabinet during cartridge replacement\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab no routine rewiring should be required to swap one cartridge if the connector strategy is implemented correctly\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 7.6 Door state model\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 The physical and sensing design shall support these states:\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 1.\tx360\tab {\f1 OPEN}\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 2.\tx360\tab {\f1 CLOSED_UNLATCHED}\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 3.\tx360\tab {\f1 CLOSED_LATCHED}\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 4.\tx360\tab {\f1 LOCKED}\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 5.\tx360\tab {\f1 FAULT}\sa180\par}
+{\pard \qc \f0 \sa180 \li0 \fi0 \emdash\emdash\emdash\emdash\emdash\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel0 \b \fs36 8. Locking Requirements\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 8.1 Core behavior\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Each compartment must support:\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab electronic unlock\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab secure lock when closed\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab lock state reporting\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab jam/error reporting\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Preferred prototype packaging\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab each mini-box cartridge should contain its own lock body and latch mechanism\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab each mini-box cartridge should contain its own small microcontroller\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab host chassis should provide power and signal distribution to each slot position through a chassis interface board\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab wiring strategy may use a USB-C connector or similarly simple serviceable connector between the mini box and chassis board\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 This split is preferred because it makes each mini box a true preassembled unit that can be tested before installation into the host enclosure.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 8.2 Command set\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab unlock compartment\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab lock compartment\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab read lock state\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab read error state\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 8.3 Prototype operating rule\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 The prototype may restrict lock actuation to {\b one compartment at a time} to simplify power budgeting and fault handling.\par}
+{\pard \qc \f0 \sa180 \li0 \fi0 \emdash\emdash\emdash\emdash\emdash\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel0 \b \fs36 9. Optional Sensor Package\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 This section describes optional but strongly recommended sensing options for the prototype. The exact sensing stack may be tuned during prototype development.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 9.1 Optional door position sensing\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Purpose\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Detect whether the door is open or in the closed position.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Suggested implementation\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab Hall sensor or reed sensor on frame\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab magnet fixed on door\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Suggested targets\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab report {\f1 OPEN} when door edge is {\b >= 15 mm} from closed reference\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab report {\f1 CLOSED-CANDIDATE} when door edge is within {\b <= 4 mm} of closed reference\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab sensing response time target: {\b <= 100 ms} after movement settles\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab debounce target: {\b 50-150 ms configurable}\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 9.2 Optional latch / secure-close sensing\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Purpose\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Detect whether the door is actually secured, not merely touching the frame.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Suggested implementation\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab latch microswitch, or\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab bolt position feedback, or\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab equivalent secure-close feedback\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Suggested targets\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab distinguish {\f1 closed-but-not-secure} from {\f1 latched}\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab secure signal only valid at {\b >= 90 percent} of intended latch/bolt travel\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab state update target: {\b <= 150 ms} after latch movement completes\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab if door closed is true but latch-secure is false for {\b > 2 s}, mark compartment {\f1 AJAR}\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 9.3 Optional occupancy sensing\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Purpose\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Detect whether something is physically inside the compartment.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Suggested prototype stack\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 1.\tx360\tab primary: short-range top-down ToF or optical presence sensor\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 2.\tx360\tab optional secondary: force sensor or load sensor under compartment floor\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Suggested reported states\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\f1 EMPTY}\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\f1 OCCUPIED}\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\f1 UNKNOWN}\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Suggested targets\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab occupancy result shall settle within {\b <= 1.0 s} after door reaches closed state\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab target minimum detectable item envelope: {\b 20 W x 20 H x 5 D mm}\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab target minimum detectable mass for optional floor sensor: {\b 10 g}, preferred {\b 5 g}\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab target detection accuracy after calibration: {\b >= 98 percent} for the validation item set\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Validation item set\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab single metal key on ring\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab 3-key ring bundle\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab access card pack\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab slim envelope\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab key fob\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 9.4 Optional jam / actuation fault detection\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Purpose\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Detect lock, latch, or door mechanism faults.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Suggested methods\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab actuator current monitoring\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab stall threshold\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab mismatch between commanded state and sensed state\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab timeout between command and expected state transition\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Suggested targets\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab unlock failure timeout target: {\b <= 1.5 s}\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab lock failure timeout target: {\b <= 1.5 s}\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab if unlock completes but door remains closed for {\b > 10 s}, log {\f1 unlock-no-open}\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab if commanded lock cannot achieve secure state within {\b 2 s}, report {\f1 lock-fault}\sa180\par}
+{\pard \qc \f0 \sa180 \li0 \fi0 \emdash\emdash\emdash\emdash\emdash\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel0 \b \fs36 10. Local User Interface Requirements\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 This section is intentionally lightweight. For this prototype, UI implementation detail is secondary to the cabinet mechanics, sensing, and controller-to-mini-box communication.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 10.1 Screen\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab integrated touchscreen\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab target size: {\b 7-10 in}\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab implementation may be native, browser-based kiosk UI, or another practical prototype approach\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 10.2 Authentication at device\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab QR code scan as the primary user identification method\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab optional PIN entry is acceptable\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab exact frontend framework is not specified by this PRD\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 10.3 Pickup flow\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \f1 [User arrives]\line
+      |\line
+      v\line
+[Scan QR code]\line
+      |\line
+      v\line
+[Local system validates input]\line
+      |\line
+      v\line
+[Target compartment indicated]\line
+      |\line
+      v\line
+[Compartment unlocks]\line
+      |\line
+      v\line
+[User removes item]\line
+      |\line
+      v\line
+[User closes door]\line
+      |\line
+      v\line
+[System checks latch + occupancy]\line
+      |\line
+      +--> if OK -> [complete]\line
+      |\line
+      +--> if not closed -> [show close warning]\line
+      |\line
+      +--> if mismatch -> [show exception]\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 10.4 Drop-off flow\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \f1 [User arrives]\line
+      |\line
+      v\line
+[Scan QR / local auth]\line
+      |\line
+      v\line
+[System selects compartment]\line
+      |\line
+      v\line
+[Compartment unlocks]\line
+      |\line
+      v\line
+[User places item]\line
+      |\line
+      v\line
+[User closes door]\line
+      |\line
+      v\line
+[System checks occupancy + latch]\line
+      |\line
+      +--> if OK -> [complete]\line
+      |\line
+      +--> if empty -> [prompt item missing]\line
+      |\line
+      +--> if not closed -> [prompt close door]\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 10.5 Local fault display\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 The screen should clearly show:\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab which compartment opened\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab which compartment still needs closing\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab whether the action completed\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab whether a technician or operator is needed\sa180\par}
+{\pard \qc \f0 \sa180 \li0 \fi0 \emdash\emdash\emdash\emdash\emdash\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel0 \b \fs36 11. Local Interfaces Only\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 11.1 Local device diagnostics interface\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 The prototype should expose a local service or engineering interface for:\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab reading sensor states\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab reading lock states\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab reading fault codes\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab viewing local logs\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab running compartment test actions\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 11.2 Optional local LAN API\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 If a local API is provided during prototype phase:\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab it should be HTTPS\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab it may be discoverable by mDNS on the same LAN\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab it should be treated as an engineering or local-control interface only\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab it is not a replacement for the full project cloud API design\sa180\par}
+{\pard \qc \f0 \sa180 \li0 \fi0 \emdash\emdash\emdash\emdash\emdash\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel0 \b \fs36 12. Prototype Acceptance Criteria\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 The prototype should be considered successful if it demonstrates all of the following:\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 1.\tx360\tab powers reliably from {\b PoE++}\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 2.\tx360\tab runs the screen, controller, and networking without unstable resets\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 3.\tx360\tab unlocks and relocks a selected compartment on command\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 4.\tx360\tab correctly detects door open/close state\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 5.\tx360\tab correctly detects latched vs unlatched state\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 6.\tx360\tab correctly detects occupied vs empty for the validation item set\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 7.\tx360\tab correctly reports jam/fault states when induced\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 8.\tx360\tab supports repeated local pickup and drop-off test flows\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 9.\tx360\tab supports Ethernet and Wi-Fi connectivity on the device\sa180\par}
+{\pard \qc \f0 \sa180 \li0 \fi0 \emdash\emdash\emdash\emdash\emdash\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel0 \b \fs36 13. Questions For Manufacturer / Prototype Maker\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 1.\tx360\tab Can the full prototype operate within a realistic {\b PoE++ (IEEE 802.3bt)} power budget?\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 2.\tx360\tab What lock type do you recommend for long cycle life and measurable jam detection?\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 3.\tx360\tab What occupancy sensing approach is best for the listed small-item validation set?\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 4.\tx360\tab What is the cleanest serviceable design for replacing a failed lock or sensor in one compartment?\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 5.\tx360\tab What controller, I/O, and driver board architecture do you recommend for 9 doors in one chassis?\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 6.\tx360\tab What are the likely mechanical risks with door alignment and repeated closure cycles at this size?\sa180\par}
+{\pard \qc \f0 \sa180 \li0 \fi0 \emdash\emdash\emdash\emdash\emdash\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel0 \b \fs36 14. Summary Of Prototype Must-Haves\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab integrated tabletop device\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab 3 x 3 grid\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab 9 small compartments\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab integrated touchscreen\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab QR-based local user flow\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab PoE++ primary power design\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab Ethernet + Wi-Fi on device\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab per-compartment door sensing\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab per-compartment latch sensing\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab per-compartment occupancy sensing\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab jam/fault detection\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab local logs and local diagnostics\sa180\par}
+}

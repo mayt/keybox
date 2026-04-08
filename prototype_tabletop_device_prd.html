@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>prototype_tabletop_device_prd</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+</head>
+<body>
+<h1 id="prototype-tabletop-device-prd">Prototype Tabletop Device
+PRD</h1>
+<h2 id="integrated-smart-keybox-tabletop-prototype">Integrated Smart
+Keybox Tabletop Prototype</h2>
+<p><strong>Document purpose</strong><br />
+This document defines the first prototype device only. It is intended
+for a manufacturer, prototype maker, and embedded/hardware engineering
+partner to quote and build the first integrated tabletop unit.</p>
+<p><strong>Revision</strong><br />
+Draft v0.1</p>
+<p><strong>Scope boundary</strong><br />
+This document is only for the <strong>prototype tabletop
+device</strong>. It does <strong>not</strong> define the cloud backend,
+external partner API, webhook platform, fleet management service, or
+production multi-device architecture.</p>
+<hr />
+<h1 id="build-at-a-glance">1. Build At A Glance</h1>
+<h2 id="what-to-build">1.1 What to build</h2>
+<p>Build one <strong>tabletop cabinet prototype</strong> with:</p>
+<ul>
+<li>one outer enclosure</li>
+<li>one tablet/display area at the top front</li>
+<li><strong>9 small front-facing mini-box drawers</strong> below</li>
+<li>one rear backplate that the drawers mate into</li>
+<li>one front shroud/cabinet face that frames the drawer fronts</li>
+<li>per-drawer sensing and lock hardware</li>
+<li><strong>PoE++</strong> as the preferred power starting point</li>
+</ul>
+<p>This prototype is meant to prove the physical product architecture
+first, not the cloud platform.</p>
+<h2 id="in-scope">1.2 In scope</h2>
+<ul>
+<li>integrated tabletop enclosure</li>
+<li>3 x 3 small-drawer layout</li>
+<li>9 total mini boxes</li>
+<li>screen-based local UI</li>
+<li>QR-based local identification</li>
+<li>local controller and state logic</li>
+<li>communication between the Pi-class controller and all 9 mini
+boxes</li>
+<li>door, latch, occupancy, and jam sensing</li>
+<li>Ethernet and Wi-Fi on device</li>
+<li>PoE++ power input</li>
+</ul>
+<hr />
+<h1 id="visual-summary">2. Visual Summary</h1>
+<h2 id="full-device-3d-views">2.1 Full device 3D views</h2>
+<p>Start here. These views are the fastest way to understand the
+intended form.</p>
+<h3 id="front-3d-view">Front 3D view</h3>
+<figure>
+<img src="./cad/cadquery/full_tabletop_assembly.svg"
+alt="Full tabletop assembly front 3D CAD view" />
+<figcaption aria-hidden="true">Full tabletop assembly front 3D CAD
+view</figcaption>
+</figure>
+<p>Look for:</p>
+<ul>
+<li>top tablet/display area</li>
+<li>front cabinet face / shroud</li>
+<li>3 x 3 drawer arrangement</li>
+<li>shallower tabletop depth</li>
+</ul>
+<h3 id="alternate-front-angle-view">Alternate front / angle view</h3>
+<figure>
+<img src="./cad/cadquery/full_tabletop_assembly_front_iso.svg"
+alt="Full tabletop assembly front iso CAD view" />
+<figcaption aria-hidden="true">Full tabletop assembly front iso CAD
+view</figcaption>
+</figure>
+<p>Look for:</p>
+<ul>
+<li>drawer alignment across rows and columns</li>
+<li>relationship between the front shroud and the drawer fronts</li>
+<li>overall cabinet stance</li>
+</ul>
+<h3 id="side-3d-view">Side 3D view</h3>
+<figure>
+<img src="./cad/cadquery/full_tabletop_assembly_side_iso.svg"
+alt="Full tabletop assembly side 3D CAD view" />
+<figcaption aria-hidden="true">Full tabletop assembly side 3D CAD
+view</figcaption>
+</figure>
+<p>Look for:</p>
+<ul>
+<li>tabletop depth</li>
+<li>drawer insertion direction</li>
+<li>rear backplate landing area</li>
+<li>tablet/display placement at the upper front of the cabinet</li>
+</ul>
+<h2 id="mini-box-drawer-views">2.2 Mini-box drawer views</h2>
+<h3 id="mini-box-front-3d-view">Mini-box front 3D view</h3>
+<figure>
+<img src="./cad/cadquery/mini_box_cartridge.svg"
+alt="Mini-box cartridge front 3D CAD view" />
+<figcaption aria-hidden="true">Mini-box cartridge front 3D CAD
+view</figcaption>
+</figure>
+<h3 id="mini-box-alternate-side-3d-views">Mini-box alternate / side 3D
+views</h3>
+<figure>
+<img src="./cad/cadquery/mini_box_cartridge_front_iso.svg"
+alt="Mini-box cartridge front iso CAD view" />
+<figcaption aria-hidden="true">Mini-box cartridge front iso CAD
+view</figcaption>
+</figure>
+<figure>
+<img src="./cad/cadquery/mini_box_cartridge_side_iso.svg"
+alt="Mini-box cartridge side iso CAD view" />
+<figcaption aria-hidden="true">Mini-box cartridge side iso CAD
+view</figcaption>
+</figure>
+<p>Look for:</p>
+<ul>
+<li>self-contained mini-box shell</li>
+<li>front door/cover</li>
+<li>drawer-like proportions</li>
+<li>rear interface area to the backplate</li>
+</ul>
+<h2 id="orthographic-cad-views">2.3 Orthographic CAD views</h2>
+<p>Use these after the 3D views if you want the flatter mechanical
+read.</p>
+<h3 id="full-tabletop-assembly">Full tabletop assembly</h3>
+<figure>
+<img src="./cad/cadquery/full_tabletop_assembly_front_drawing.svg"
+alt="Full tabletop assembly front CAD drawing" />
+<figcaption aria-hidden="true">Full tabletop assembly front CAD
+drawing</figcaption>
+</figure>
+<figure>
+<img src="./cad/cadquery/full_tabletop_assembly_top_drawing.svg"
+alt="Full tabletop assembly top CAD drawing" />
+<figcaption aria-hidden="true">Full tabletop assembly top CAD
+drawing</figcaption>
+</figure>
+<figure>
+<img src="./cad/cadquery/full_tabletop_assembly_side_drawing.svg"
+alt="Full tabletop assembly side CAD drawing" />
+<figcaption aria-hidden="true">Full tabletop assembly side CAD
+drawing</figcaption>
+</figure>
+<h3 id="mini-box-drawer">Mini-box drawer</h3>
+<figure>
+<img src="./cad/cadquery/mini_box_cartridge_front_drawing.svg"
+alt="Mini-box cartridge front CAD drawing" />
+<figcaption aria-hidden="true">Mini-box cartridge front CAD
+drawing</figcaption>
+</figure>
+<figure>
+<img src="./cad/cadquery/mini_box_cartridge_top_drawing.svg"
+alt="Mini-box cartridge top CAD drawing" />
+<figcaption aria-hidden="true">Mini-box cartridge top CAD
+drawing</figcaption>
+</figure>
+<figure>
+<img src="./cad/cadquery/mini_box_cartridge_side_drawing.svg"
+alt="Mini-box cartridge side CAD drawing" />
+<figcaption aria-hidden="true">Mini-box cartridge side CAD
+drawing</figcaption>
+</figure>
+<h3 id="tabletdisplay-piece">Tablet/display piece</h3>
+<figure>
+<img src="./cad/cadquery/tablet_piece_front_drawing.svg"
+alt="Tablet piece front CAD drawing" />
+<figcaption aria-hidden="true">Tablet piece front CAD
+drawing</figcaption>
+</figure>
+<figure>
+<img src="./cad/cadquery/tablet_piece_top_drawing.svg"
+alt="Tablet piece top CAD drawing" />
+<figcaption aria-hidden="true">Tablet piece top CAD drawing</figcaption>
+</figure>
+<figure>
+<img src="./cad/cadquery/tablet_piece_side_drawing.svg"
+alt="Tablet piece side CAD drawing" />
+<figcaption aria-hidden="true">Tablet piece side CAD
+drawing</figcaption>
+</figure>
+<hr />
+<h1 id="quick-spec">3. Quick Spec</h1>
+<h2 id="product-concept">3.1 Product concept</h2>
+<p>The prototype is one integrated tabletop smart cabinet with:</p>
+<ul>
+<li>one tablet/display area in the upper front section</li>
+<li>nine front-facing drawer-style mini boxes below</li>
+<li>one host enclosure that provides the outer cabinet</li>
+<li>one front shroud that frames the drawer fronts</li>
+<li>one rear backplate / interface plate that the drawers seat into</li>
+</ul>
+<h2 id="overall-target-dimensions">3.2 Overall target dimensions</h2>
+<ul>
+<li>overall width: <strong>430-480 mm</strong></li>
+<li>overall height: <strong>520-620 mm</strong></li>
+<li>overall depth: <strong>180-220 mm</strong> target for the current
+shallower concept</li>
+<li>tabletop footprint target: <strong>&lt;= 0.14 m2</strong></li>
+<li>target total unit weight: <strong>&lt;= 18 kg</strong> before
+packaging</li>
+</ul>
+<h2 id="layout-definition">3.3 Layout definition</h2>
+<ul>
+<li>3 columns x 3 rows</li>
+<li>9 total mini boxes</li>
+<li>all compartments are <strong>small size only</strong></li>
+<li>one screen/tablet zone above the drawer grid</li>
+</ul>
+<h2 id="mechanical-intent">3.4 Mechanical intent</h2>
+<ul>
+<li>each mini box should feel like a drawer inserted into a cabinet</li>
+<li>the front casing should visually finish the cabinet face</li>
+<li>the mini boxes should register cleanly when seated</li>
+<li>the rear backplate should act as the landing surface for
+power/signal mating</li>
+</ul>
+<h2 id="controller-and-screen-stack">3.5 Controller and screen
+stack</h2>
+<p>For the prototype, assume a practical touchscreen stack like:</p>
+<ul>
+<li><strong>Hardware:</strong> SBC such as Raspberry Pi, x86 mini PC, or
+ARM board plus touchscreen</li>
+<li><strong>OS:</strong> Linux such as Ubuntu Core, Debian, Yocto, or
+Buildroot</li>
+<li><strong>Runtime:</strong> Wayland or X11 with kiosk-style app launch
+if needed</li>
+</ul>
+<p>The exact web-app/UI implementation is <strong>not</strong> the
+important prototype requirement here.</p>
+<p>The important prototype requirement is:</p>
+<ul>
+<li>the controller must be able to communicate reliably with all 9 mini
+boxes</li>
+<li>the controller must be able to command lock/unlock and read sensor
+state per mini box</li>
+<li>the controller must be able to maintain per-compartment state
+locally</li>
+</ul>
+<p>UI technology choice may be deferred. A web app running locally on
+the SBC is acceptable, but the web-app implementation itself is out of
+scope for this document.</p>
+<hr />
+<h1 id="base-grid-and-compartment-specification">4. Base Grid And
+Compartment Specification</h1>
+<h2 id="base-grid">4.1 Base grid</h2>
+<p>The prototype shall use the same base grid intended for the larger
+product family.</p>
+<ul>
+<li>base cell opening width: <strong>120 mm</strong></li>
+<li>base cell opening height: <strong>120 mm</strong></li>
+<li>nominal compartment depth: <strong>180 mm</strong></li>
+</ul>
+<h2 id="small-compartment-dimensions">4.2 Small compartment
+dimensions</h2>
+<h3 id="external-opening">External opening</h3>
+<ul>
+<li><strong>120 W x 120 H mm</strong></li>
+</ul>
+<h3 id="internal-clear-target">Internal clear target</h3>
+<ul>
+<li><strong>100 W x 100 H x 150 D mm</strong></li>
+</ul>
+<h3 id="intended-item-set">Intended item set</h3>
+<ul>
+<li>single key ring</li>
+<li>3-key bundle</li>
+<li>access card pack</li>
+<li>key fob</li>
+<li>slim envelope</li>
+</ul>
+<h2 id="grid-diagram">4.3 Grid diagram</h2>
+<pre class="text"><code>+-----+-----+-----+
+| S01 | S02 | S03 |
++-----+-----+-----+
+| S04 | S05 | S06 |
++-----+-----+-----+
+| S07 | S08 | S09 |
++-----+-----+-----+
+
+Each cell = 120 W x 120 H mm opening
+Depth = 180 mm nominal</code></pre>
+<h2 id="structural-assumptions">4.4 Structural assumptions</h2>
+<ul>
+<li>cabinet material: powder-coated steel preferred</li>
+<li>wall thickness: <strong>1.0-1.2 mm steel</strong></li>
+<li>divider thickness: <strong>1.0 mm steel</strong></li>
+<li>front frame flatness across one opening: <strong>&lt;= 0.8
+mm</strong></li>
+<li>dimensional tolerance at front grid: <strong>+/- 0.5 mm
+target</strong></li>
+<li>door/frame clearance per side: <strong>1.5-2.0 mm</strong></li>
+</ul>
+<h2 id="mini-box-cartridge-architecture-requirement">4.5 Mini-box
+cartridge architecture requirement</h2>
+<p>The prototype should use a <strong>host enclosure + mini-box
+cartridge</strong> architecture.</p>
+<p>That means:</p>
+<ul>
+<li>the larger tabletop unit is the host chassis</li>
+<li>each small compartment is its own preassembled mini box</li>
+<li>each mini box slides into one slot in the host enclosure</li>
+<li>each mini box includes its own door and lock mechanism</li>
+<li>each mini box should behave mechanically like a small drawer
+module</li>
+</ul>
+<p>The host enclosure should provide:</p>
+<ul>
+<li>9 front slot openings in a 3 x 3 layout</li>
+<li>a rear backplate or rear interface plate across the cartridge bay
+region</li>
+<li>cartridge guidance and support features</li>
+<li>a front casing / front shroud that frames the cartridge fronts and
+visually finishes the cabinet face</li>
+<li>power and signal distribution to the cartridge positions</li>
+<li>service access for installation and replacement</li>
+</ul>
+<p>The mini-box cartridge should provide:</p>
+<ul>
+<li>its own shell</li>
+<li>its own door</li>
+<li>its own hinge geometry</li>
+<li>its own lock / latch mechanism</li>
+<li>its own sensor mounting locations</li>
+<li>a rear mating face that seats consistently against the host
+backplate or interface plate</li>
+</ul>
+<h3 id="required-cartridge-insertion-concept">Required cartridge
+insertion concept</h3>
+<ul>
+<li>cartridge inserts from the front of the host chassis</li>
+<li>technician plugs the mini box into the chassis connection point
+using <strong>USB-C</strong> or an equivalent compact serviceable
+connector</li>
+<li>after connection, the mini box slides rearward like a drawer until
+it seats against the rear stop or backplate interface</li>
+<li>cartridge is retained by a front-accessible latch or similar simple
+service retention feature</li>
+<li>the front of the cartridge must register cleanly inside the host
+front casing when fully seated</li>
+</ul>
+<h3 id="preferred-cabinet-front-behavior">Preferred cabinet-front
+behavior</h3>
+<ul>
+<li>the outer front casing should act like the finished cabinet face
+around the drawer fronts</li>
+<li>when cartridges are fully seated, the front casing should reduce
+visible perimeter gaps</li>
+<li>the cartridge fronts should appear aligned and intentionally framed,
+not loosely inserted</li>
+<li>the front casing may overlap the cartridge perimeter slightly to
+improve the visual seal and finished appearance</li>
+</ul>
+<h3 id="required-cartridge-connection-concept">Required cartridge
+connection concept</h3>
+<ul>
+<li>host chassis must provide low-voltage power and signal distribution
+to each slot</li>
+<li>each mini box must connect to the chassis interface board through
+<strong>USB-C</strong> or a similarly compact serviceable connector</li>
+<li>the connection method must support a simple
+<code>plug in -&gt; slide into place -&gt; latch</code> workflow</li>
+<li>connector choice must prioritize serviceability, repeatable mating,
+and simple replacement over elegance</li>
+</ul>
+<p>For this prototype, the intended service workflow is explicitly:</p>
+<ol type="1">
+<li>align mini box at the front opening</li>
+<li>plug in the USB-C connection</li>
+<li>slide the mini box rearward into place</li>
+<li>latch the mini box in the seated position</li>
+</ol>
+<p>This approach is preferred because it makes each compartment a
+replaceable tested subassembly rather than a door-only service
+module.</p>
+<hr />
+<h1 id="power-and-networking">5. Power And Networking</h1>
+<h2 id="starting-power-architecture">5.1 Starting power
+architecture</h2>
+<p>The prototype shall start with <strong>PoE++ (IEEE 802.3bt)</strong>
+as the primary power architecture.</p>
+<p>This is a hard prototype requirement, not a nice-to-have.</p>
+<h2 id="power-requirements">5.2 Power requirements</h2>
+<ul>
+<li>one external network/power connection should be sufficient for
+normal installation if PoE++ budget allows</li>
+<li>device shall support power from <strong>PoE++</strong> as the
+primary design target</li>
+<li>device may include an engineering fallback DC input during prototype
+bring-up, but PoE++ remains the intended operating mode</li>
+<li>PoE++ power should be converted inside the host chassis and
+distributed to the mini-box cartridges as lower-voltage local power</li>
+<li>the rear backplate / interface plate is the preferred place to
+organize per-slot power and signal handoff to the cartridges</li>
+</ul>
+<h2 id="v1-power-budget-targets">5.3 V1 power budget targets</h2>
+<ul>
+<li>idle electronics target: <strong>&lt;= 15 W</strong></li>
+<li>screen + controller + network target: <strong>&lt;= 25
+W</strong></li>
+<li>lock actuation peak: manufacturer to specify</li>
+<li>prototype may limit unlocks to <strong>one compartment at a
+time</strong></li>
+<li>manufacturer must state whether the full design fits inside the
+intended PoE++ class and power budget</li>
+</ul>
+<h2 id="power-architecture-diagram">5.4 Power architecture diagram</h2>
+<pre class="text"><code>[PoE++ Switch / Injector]
+          |
+    Ethernet + power
+          |
+          v
++----------------------------+
+| Integrated tabletop unit   |
+| - PoE++ PD input           |
+| - power conversion         |
+| - controller               |
+| - screen                   |
+| - rear cartridge backplate |
+| - 9 slot power / signal    |
++----------------------------+</code></pre>
+<h2 id="device-networking">5.5 Device networking</h2>
+<ul>
+<li>Ethernet: required</li>
+<li>Wi-Fi: required</li>
+<li>local software should prefer Ethernet when connected</li>
+<li>Wi-Fi is mainly for installation flexibility and backup connectivity
+during prototype development</li>
+</ul>
+<hr />
+<h1 id="local-device-architecture">6. Local Device Architecture</h1>
+<h2 id="local-hardware-diagram">6.1 Local hardware diagram</h2>
+<pre class="text"><code>+------------------------------------------------------------------+
+| Integrated tabletop smart box                                    |
+|                                                                  |
+|  [7-10 in touch display]                                         |
+|  [QR camera / scanner]                                           |
+|          |                                                       |
+|  +-------v---------------------------+                           |
+|  | Raspberry Pi-class host controller|                           |
+|  | - local UI / kiosk runtime        |                           |
+|  | - cabinet-level state machine     |                           |
+|  | - local event log                 |                           |
+|  +-------+---------------+-----------+                           |
+|          |               |                                       |
+|      +---v---+       +---v----+                                  |
+|      | Wi-Fi |       | Ethernet|                                 |
+|      +-------+       +--------+                                  |
+|                                                                  |
+|  +------------------------------------------------------------+  |
+|  | Chassis interface board                                  |  |
+|  | - power distribution                                     |  |
+|  | - USB-C slot connectors                                  |  |
+|  | - communication bridge to host controller                |  |
+|  +-------+---------+---------+---------+---------+---------+-+  |
+|          |         |         |         |         |         |    |
+|   [MB1 MCU]  [MB2 MCU]  [MB3 MCU]  [MB4 MCU]  [MB5 MCU]  ...    |
+|   Arduino    Arduino    Arduino    Arduino    Arduino           |
+|   Nano/eqv   Nano/eqv   Nano/eqv   Nano/eqv   Nano/eqv          |
+|                                                                  |
++------------------------------------------------------------------+</code></pre>
+<p>Recommended prototype electronics split:</p>
+<ul>
+<li><strong>Host controller:</strong> Raspberry Pi-class SBC in the main
+chassis</li>
+<li><strong>Per-slot board:</strong> chassis interface board inside the
+cabinet</li>
+<li><strong>Per-mini-box controller:</strong> Arduino Nano-class
+microcontroller or similar inside each mini box</li>
+</ul>
+<h3 id="prototype-communication-priority">Prototype communication
+priority</h3>
+<p>For this prototype, the most important local electronics requirement
+is not the UI stack itself. It is the communication path between the
+main controller and the 9 mini boxes.</p>
+<p>The Raspberry Pi-class host controller must be able to:</p>
+<ul>
+<li>identify each mini box uniquely</li>
+<li>command each mini box independently</li>
+<li>read door, latch, occupancy, and fault state from each mini box</li>
+<li>tolerate one mini box fault without losing the whole cabinet</li>
+</ul>
+<p>Each mini box MCU must be able to:</p>
+<ul>
+<li>read its own local sensors</li>
+<li>understand its own local door / latch / occupancy / fault state</li>
+<li>control its own lock output as required</li>
+<li>report status through the chassis interface board back to the host
+controller</li>
+</ul>
+<p>The required prototype communication chain is:</p>
+<p><code>mini box MCU -&gt; USB-C connection -&gt; chassis interface board -&gt; Raspberry Pi-class host controller</code></p>
+<h2 id="prototype-mechanical-architecture">6.1.1 Prototype mechanical
+architecture</h2>
+<p>The prototype should be thought of as five mechanical layers:</p>
+<ol type="1">
+<li>outer enclosure shell</li>
+<li>front casing / front shroud around the drawer faces</li>
+<li>host slot and guidance structure</li>
+<li>9 insertable mini-box cartridges</li>
+<li>rear backplate / internal service region for power, control, and
+wiring</li>
+</ol>
+<p>This architecture is preferred because it separates:</p>
+<ul>
+<li>host structure</li>
+<li>finished cabinet face</li>
+<li>replaceable compartment modules</li>
+<li>service electronics and wiring</li>
+</ul>
+<h3 id="electronics-architecture-intent">Electronics architecture
+intent</h3>
+<ul>
+<li>Raspberry Pi handles cabinet-level logic and touchscreen flow</li>
+<li>chassis interface board handles cabinet-side slot connections</li>
+<li>each mini box is a smart module, not just passive wiring and
+sensors</li>
+</ul>
+<h3 id="mechanical-intent-1">Mechanical intent</h3>
+<ul>
+<li>front view should read like a small drawer cabinet</li>
+<li>each mini-box should read like a drawer module sliding into the
+cabinet</li>
+<li>the rear backplate should act as the physical and electrical landing
+surface</li>
+<li>the front casing should visually finish and help seal the front
+perimeter around the mini boxes</li>
+</ul>
+<h2 id="local-software-behavior">6.2 Local software behavior</h2>
+<p>The prototype device firmware/software shall:</p>
+<ul>
+<li>control locks</li>
+<li>read all sensors</li>
+<li>debounce sensor inputs</li>
+<li>maintain per-compartment state</li>
+<li>drive the on-screen flow if a local UI is present</li>
+<li>store local logs</li>
+<li>expose local device diagnostics</li>
+</ul>
+<p>The choice of React, plain HTML, or another UI implementation is
+secondary for the prototype. The controller-to-mini-box communication
+and local state handling are the primary requirements.</p>
+<h2 id="cloud-independent-prototype-requirement">6.3 Cloud-independent
+prototype requirement</h2>
+<p>The prototype must be usable for local functional testing without
+depending on the cloud backend.</p>
+<p>Minimum local test flows:</p>
+<ul>
+<li>identify a target compartment on screen</li>
+<li>unlock a compartment</li>
+<li>detect door open/close</li>
+<li>detect latch state</li>
+<li>detect occupancy state change</li>
+<li>show success or fault on screen</li>
+</ul>
+<hr />
+<h1 id="door-requirements">7. Door Requirements</h1>
+<h2 id="door-type">7.1 Door type</h2>
+<ul>
+<li>bottom-hinged</li>
+<li>opens downward</li>
+<li>one door per compartment</li>
+<li>no sliding doors in this prototype</li>
+</ul>
+<h2 id="door-geometry">7.2 Door geometry</h2>
+<ul>
+<li>minimum guaranteed opening angle: <strong>90 degrees</strong></li>
+<li>preferred opening angle: <strong>90-110 degrees</strong></li>
+<li>no door should require manual lifting or alignment to close
+properly</li>
+</ul>
+<h2 id="door-fit-and-closure">7.3 Door fit and closure</h2>
+<ul>
+<li>door/frame gap target: <strong>1.5-2.0 mm per side</strong></li>
+<li>maximum visible misalignment at closed position: <strong>&lt;= 1.0
+mm</strong></li>
+<li>latch engagement depth target: <strong>&gt;= 6 mm</strong></li>
+<li>closing force target at latch engagement: <strong>&lt;= 35
+N</strong></li>
+</ul>
+<h2 id="door-construction">7.4 Door construction</h2>
+<ul>
+<li>preferred material: <strong>powder-coated steel</strong></li>
+<li>preferred thickness: <strong>1.0-1.2 mm</strong></li>
+<li>deburred or folded user-facing edges</li>
+<li>door return flange preferred for stiffness</li>
+</ul>
+<h2 id="hinge-and-durability">7.5 Hinge and durability</h2>
+<ul>
+<li>hinge target life: <strong>&gt;= 50,000 cycles</strong></li>
+<li>hinge pin should not be removable from outside when closed</li>
+<li>closed door should not be lift-removable from the outside</li>
+</ul>
+<h2 id="replaceable-mini-box-requirement">7.5.1 Replaceable mini-box
+requirement</h2>
+<p>The prototype should prefer a <strong>replaceable mini-box
+cartridge</strong> architecture.</p>
+<p>Target approach:</p>
+<ul>
+<li>one mini-box cartridge per <code>120 x 120 mm</code> front
+opening</li>
+<li>cartridge includes the compartment shell, door, hinge geometry, and
+lock mechanism</li>
+<li>cartridge should be installable and removable without rebuilding the
+whole host chassis</li>
+<li>replacement should require only normal service access and simple
+hand tools</li>
+</ul>
+<p>Preferred ownership split:</p>
+<ul>
+<li>host chassis owns screen area, controller, power distribution, front
+casing / shroud, slot structure, rear backplate / interface plate, and
+system wiring</li>
+<li>mini-box cartridge owns the compartment shell, door, lock/latch
+hardware, local sensor mounting features, and local microcontroller</li>
+</ul>
+<h3 id="preferred-service-behavior">Preferred service behavior</h3>
+<ul>
+<li>technician releases cartridge from the front or other normal service
+access point</li>
+<li>technician withdraws the full mini-box cartridge as one unit</li>
+<li>cartridge should unplug from the rear backplate / interface plate as
+part of the normal withdrawal motion</li>
+<li>the front casing should remain part of the host cabinet during
+cartridge replacement</li>
+<li>no routine rewiring should be required to swap one cartridge if the
+connector strategy is implemented correctly</li>
+</ul>
+<h2 id="door-state-model">7.6 Door state model</h2>
+<p>The physical and sensing design shall support these states:</p>
+<ol type="1">
+<li><code>OPEN</code></li>
+<li><code>CLOSED_UNLATCHED</code></li>
+<li><code>CLOSED_LATCHED</code></li>
+<li><code>LOCKED</code></li>
+<li><code>FAULT</code></li>
+</ol>
+<hr />
+<h1 id="locking-requirements">8. Locking Requirements</h1>
+<h2 id="core-behavior">8.1 Core behavior</h2>
+<p>Each compartment must support:</p>
+<ul>
+<li>electronic unlock</li>
+<li>secure lock when closed</li>
+<li>lock state reporting</li>
+<li>jam/error reporting</li>
+</ul>
+<h3 id="preferred-prototype-packaging">Preferred prototype
+packaging</h3>
+<ul>
+<li>each mini-box cartridge should contain its own lock body and latch
+mechanism</li>
+<li>each mini-box cartridge should contain its own small
+microcontroller</li>
+<li>host chassis should provide power and signal distribution to each
+slot position through a chassis interface board</li>
+<li>wiring strategy may use a USB-C connector or similarly simple
+serviceable connector between the mini box and chassis board</li>
+</ul>
+<p>This split is preferred because it makes each mini box a true
+preassembled unit that can be tested before installation into the host
+enclosure.</p>
+<h2 id="command-set">8.2 Command set</h2>
+<ul>
+<li>unlock compartment</li>
+<li>lock compartment</li>
+<li>read lock state</li>
+<li>read error state</li>
+</ul>
+<h2 id="prototype-operating-rule">8.3 Prototype operating rule</h2>
+<p>The prototype may restrict lock actuation to <strong>one compartment
+at a time</strong> to simplify power budgeting and fault handling.</p>
+<hr />
+<h1 id="optional-sensor-package">9. Optional Sensor Package</h1>
+<p>This section describes optional but strongly recommended sensing
+options for the prototype. The exact sensing stack may be tuned during
+prototype development.</p>
+<h2 id="optional-door-position-sensing">9.1 Optional door position
+sensing</h2>
+<h3 id="purpose">Purpose</h3>
+<p>Detect whether the door is open or in the closed position.</p>
+<h3 id="suggested-implementation">Suggested implementation</h3>
+<ul>
+<li>Hall sensor or reed sensor on frame</li>
+<li>magnet fixed on door</li>
+</ul>
+<h3 id="suggested-targets">Suggested targets</h3>
+<ul>
+<li>report <code>OPEN</code> when door edge is <strong>&gt;= 15
+mm</strong> from closed reference</li>
+<li>report <code>CLOSED-CANDIDATE</code> when door edge is within
+<strong>&lt;= 4 mm</strong> of closed reference</li>
+<li>sensing response time target: <strong>&lt;= 100 ms</strong> after
+movement settles</li>
+<li>debounce target: <strong>50-150 ms configurable</strong></li>
+</ul>
+<h2 id="optional-latch-secure-close-sensing">9.2 Optional latch /
+secure-close sensing</h2>
+<h3 id="purpose-1">Purpose</h3>
+<p>Detect whether the door is actually secured, not merely touching the
+frame.</p>
+<h3 id="suggested-implementation-1">Suggested implementation</h3>
+<ul>
+<li>latch microswitch, or</li>
+<li>bolt position feedback, or</li>
+<li>equivalent secure-close feedback</li>
+</ul>
+<h3 id="suggested-targets-1">Suggested targets</h3>
+<ul>
+<li>distinguish <code>closed-but-not-secure</code> from
+<code>latched</code></li>
+<li>secure signal only valid at <strong>&gt;= 90 percent</strong> of
+intended latch/bolt travel</li>
+<li>state update target: <strong>&lt;= 150 ms</strong> after latch
+movement completes</li>
+<li>if door closed is true but latch-secure is false for <strong>&gt; 2
+s</strong>, mark compartment <code>AJAR</code></li>
+</ul>
+<h2 id="optional-occupancy-sensing">9.3 Optional occupancy sensing</h2>
+<h3 id="purpose-2">Purpose</h3>
+<p>Detect whether something is physically inside the compartment.</p>
+<h3 id="suggested-prototype-stack">Suggested prototype stack</h3>
+<ol type="1">
+<li>primary: short-range top-down ToF or optical presence sensor</li>
+<li>optional secondary: force sensor or load sensor under compartment
+floor</li>
+</ol>
+<h3 id="suggested-reported-states">Suggested reported states</h3>
+<ul>
+<li><code>EMPTY</code></li>
+<li><code>OCCUPIED</code></li>
+<li><code>UNKNOWN</code></li>
+</ul>
+<h3 id="suggested-targets-2">Suggested targets</h3>
+<ul>
+<li>occupancy result shall settle within <strong>&lt;= 1.0 s</strong>
+after door reaches closed state</li>
+<li>target minimum detectable item envelope: <strong>20 W x 20 H x 5 D
+mm</strong></li>
+<li>target minimum detectable mass for optional floor sensor: <strong>10
+g</strong>, preferred <strong>5 g</strong></li>
+<li>target detection accuracy after calibration: <strong>&gt;= 98
+percent</strong> for the validation item set</li>
+</ul>
+<h3 id="validation-item-set">Validation item set</h3>
+<ul>
+<li>single metal key on ring</li>
+<li>3-key ring bundle</li>
+<li>access card pack</li>
+<li>slim envelope</li>
+<li>key fob</li>
+</ul>
+<h2 id="optional-jam-actuation-fault-detection">9.4 Optional jam /
+actuation fault detection</h2>
+<h3 id="purpose-3">Purpose</h3>
+<p>Detect lock, latch, or door mechanism faults.</p>
+<h3 id="suggested-methods">Suggested methods</h3>
+<ul>
+<li>actuator current monitoring</li>
+<li>stall threshold</li>
+<li>mismatch between commanded state and sensed state</li>
+<li>timeout between command and expected state transition</li>
+</ul>
+<h3 id="suggested-targets-3">Suggested targets</h3>
+<ul>
+<li>unlock failure timeout target: <strong>&lt;= 1.5 s</strong></li>
+<li>lock failure timeout target: <strong>&lt;= 1.5 s</strong></li>
+<li>if unlock completes but door remains closed for <strong>&gt; 10
+s</strong>, log <code>unlock-no-open</code></li>
+<li>if commanded lock cannot achieve secure state within <strong>2
+s</strong>, report <code>lock-fault</code></li>
+</ul>
+<hr />
+<h1 id="local-user-interface-requirements">10. Local User Interface
+Requirements</h1>
+<p>This section is intentionally lightweight. For this prototype, UI
+implementation detail is secondary to the cabinet mechanics, sensing,
+and controller-to-mini-box communication.</p>
+<h2 id="screen">10.1 Screen</h2>
+<ul>
+<li>integrated touchscreen</li>
+<li>target size: <strong>7-10 in</strong></li>
+<li>implementation may be native, browser-based kiosk UI, or another
+practical prototype approach</li>
+</ul>
+<h2 id="authentication-at-device">10.2 Authentication at device</h2>
+<ul>
+<li>QR code scan as the primary user identification method</li>
+<li>optional PIN entry is acceptable</li>
+<li>exact frontend framework is not specified by this PRD</li>
+</ul>
+<h2 id="pickup-flow">10.3 Pickup flow</h2>
+<pre class="text"><code>[User arrives]
+      |
+      v
+[Scan QR code]
+      |
+      v
+[Local system validates input]
+      |
+      v
+[Target compartment indicated]
+      |
+      v
+[Compartment unlocks]
+      |
+      v
+[User removes item]
+      |
+      v
+[User closes door]
+      |
+      v
+[System checks latch + occupancy]
+      |
+      +--&gt; if OK -&gt; [complete]
+      |
+      +--&gt; if not closed -&gt; [show close warning]
+      |
+      +--&gt; if mismatch -&gt; [show exception]</code></pre>
+<h2 id="drop-off-flow">10.4 Drop-off flow</h2>
+<pre class="text"><code>[User arrives]
+      |
+      v
+[Scan QR / local auth]
+      |
+      v
+[System selects compartment]
+      |
+      v
+[Compartment unlocks]
+      |
+      v
+[User places item]
+      |
+      v
+[User closes door]
+      |
+      v
+[System checks occupancy + latch]
+      |
+      +--&gt; if OK -&gt; [complete]
+      |
+      +--&gt; if empty -&gt; [prompt item missing]
+      |
+      +--&gt; if not closed -&gt; [prompt close door]</code></pre>
+<h2 id="local-fault-display">10.5 Local fault display</h2>
+<p>The screen should clearly show:</p>
+<ul>
+<li>which compartment opened</li>
+<li>which compartment still needs closing</li>
+<li>whether the action completed</li>
+<li>whether a technician or operator is needed</li>
+</ul>
+<hr />
+<h1 id="local-interfaces-only">11. Local Interfaces Only</h1>
+<h2 id="local-device-diagnostics-interface">11.1 Local device
+diagnostics interface</h2>
+<p>The prototype should expose a local service or engineering interface
+for:</p>
+<ul>
+<li>reading sensor states</li>
+<li>reading lock states</li>
+<li>reading fault codes</li>
+<li>viewing local logs</li>
+<li>running compartment test actions</li>
+</ul>
+<h2 id="optional-local-lan-api">11.2 Optional local LAN API</h2>
+<p>If a local API is provided during prototype phase:</p>
+<ul>
+<li>it should be HTTPS</li>
+<li>it may be discoverable by mDNS on the same LAN</li>
+<li>it should be treated as an engineering or local-control interface
+only</li>
+<li>it is not a replacement for the full project cloud API design</li>
+</ul>
+<hr />
+<h1 id="prototype-acceptance-criteria">12. Prototype Acceptance
+Criteria</h1>
+<p>The prototype should be considered successful if it demonstrates all
+of the following:</p>
+<ol type="1">
+<li>powers reliably from <strong>PoE++</strong></li>
+<li>runs the screen, controller, and networking without unstable
+resets</li>
+<li>unlocks and relocks a selected compartment on command</li>
+<li>correctly detects door open/close state</li>
+<li>correctly detects latched vs unlatched state</li>
+<li>correctly detects occupied vs empty for the validation item set</li>
+<li>correctly reports jam/fault states when induced</li>
+<li>supports repeated local pickup and drop-off test flows</li>
+<li>supports Ethernet and Wi-Fi connectivity on the device</li>
+</ol>
+<hr />
+<h1 id="questions-for-manufacturer-prototype-maker">13. Questions For
+Manufacturer / Prototype Maker</h1>
+<ol type="1">
+<li>Can the full prototype operate within a realistic <strong>PoE++
+(IEEE 802.3bt)</strong> power budget?</li>
+<li>What lock type do you recommend for long cycle life and measurable
+jam detection?</li>
+<li>What occupancy sensing approach is best for the listed small-item
+validation set?</li>
+<li>What is the cleanest serviceable design for replacing a failed lock
+or sensor in one compartment?</li>
+<li>What controller, I/O, and driver board architecture do you recommend
+for 9 doors in one chassis?</li>
+<li>What are the likely mechanical risks with door alignment and
+repeated closure cycles at this size?</li>
+</ol>
+<hr />
+<h1 id="summary-of-prototype-must-haves">14. Summary Of Prototype
+Must-Haves</h1>
+<ul>
+<li>integrated tabletop device</li>
+<li>3 x 3 grid</li>
+<li>9 small compartments</li>
+<li>integrated touchscreen</li>
+<li>QR-based local user flow</li>
+<li>PoE++ primary power design</li>
+<li>Ethernet + Wi-Fi on device</li>
+<li>per-compartment door sensing</li>
+<li>per-compartment latch sensing</li>
+<li>per-compartment occupancy sensing</li>
+<li>jam/fault detection</li>
+<li>local logs and local diagnostics</li>
+</ul>
+</body>
+</html>
